@@ -3,15 +3,19 @@
 
 ![Memory model of an EC16-on-ICY40 example implementation](https://github.com/user-attachments/assets/d751d857-5078-468c-94c6-d685f8f9e3f1)
 
+## Quick start guide
 
-## What you need to get started (on a Windows system)
+**What you need to get started (on a Windows system)**
+
 * ICY40 board with the example implementation
 * Text editor, preferably Notepad++ with EC16ASM syntax highlighting
 * Assembler EC16ASM.py
 * Python 3.x installed
 * Terminal program with delay-per-line feature, e.g. Tera Term (V4.108)
 
-## Part 1 (Setup communication)
+***
+**Part 1 (Setup communication)**
+
 Connect the ICY40 to your computer and take a look in the Device Manager. Two consecutive COM ports must appear.
 * Open Tera Term and go to Setup -> Serial Port
 * Port: the **second** COM Port
@@ -31,7 +35,8 @@ EC16 CPU on ICE40UP5K @ 20 MHz
 >
 ```
 
-## Part 2 (Install the assembler)
+***
+**Part 2 (Install the assembler)**
 
 * Download the [EC16ASM assembler)](https://raw.github.com/Edgar-Conzen/EC16/main/Download/ec16asm.py)
 * Create a folder like e.g. C:\ec16asm and copy ec16asm.py there
@@ -55,8 +60,8 @@ c:\ec16asm>
 ```
 The error message is fine at this point
 
-
-## Part 3 (Prepare the text editor and write your first program)
+***
+**Part 3 (Prepare the text editor and write your first program)**
 
 * Get the [EC16ASM syntax highlighting file](https://raw.github.com/Edgar-Conzen/EC16/main/Download/EC16_ASM_Syntax_for_NotepadPP.xml)
 * Open Notepad++
@@ -78,7 +83,8 @@ loop	movxi a r0
 * You should see the keywords highlighted
 * Now **save the file**
 
-## Part 4 (Assemble)
+***
+**Part 4 (Assemble)**
 
 * **DID YOU SAVE THE FILE ?**
 * Switch to the command prompt and call the assembler with the name of the program 
@@ -99,7 +105,8 @@ Generated the following files :
 c:\ec16asm>
 ```
 
-## Part 5 (Send the program to the EC16 and run it) 
+***
+**Part 5 (Send the program to the EC16 and run it)**
 
 * Switch to Tera Term and go to File -> Send file
 * Navigate to C:\ec16asm and open test1.ecm
