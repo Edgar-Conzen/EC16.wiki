@@ -1,7 +1,7 @@
 # Quick start guide 
 
 
-![Memory model of an EC16-on-ICY40 example implementation](https://github.com/user-attachments/assets/d751d857-5078-468c-94c6-d685f8f9e3f1)
+![Memory model of an EC16-on-ICY40 example implementation](https://github.com/user-attachments/assets/f4276f1d-a2bc-4354-8bd7-54f29bb3af54)
 
 **What you need to get started (on a Windows system)**
 
@@ -25,7 +25,7 @@ Connect the ICY40 to your computer and take a look in the Device Manager. Two co
 * Transmit delay: 0 msec/char   **1** msce/line
 * Press 'New open'
 
-The leftmost pushbutton PB4 is used as processor reset. Push it and the ECMON monitor program will display its welcome message in the terminal window.
+The leftmost pushbutton PB4 is used as processor reset. Push it and the EC16MON monitor program will display its welcome message in the terminal window.
 
 ```
 EC16 CPU on ICE40UP5K @ 20 MHz
@@ -98,7 +98,7 @@ Assembly complete without errors
 Generated the following files :
  -   test1.lst   (full listing)
  -   test1.bin   (bin data for FPGA memory)
- -   test1.ecm   (hex data for upload with ECMON via terminal)
+ -   test1.ecm   (hex data for upload with EC16MON via terminal)
 
 c:\ec16asm>
 ```
