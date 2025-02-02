@@ -50,6 +50,11 @@ It can be used to show and alter the INTMEM and EXTMEM memory spaces and to star
 0A: 0000 0000
 >
 ```
+* Write up to 8 words to internal memory beginning at address 40 (no output, no verify of written value)
+```
+>40=1234 5678 9abc<CR><LF>
+>
+```
 
 **Upload of user programs**
 
