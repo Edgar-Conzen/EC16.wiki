@@ -4,7 +4,7 @@
 ![Memory model of an EC16-on-ICY40 example implementation](https://github.com/user-attachments/assets/d751d857-5078-468c-94c6-d685f8f9e3f1)
 
 
-What you need to get started
+What you need to get started (on a Windows system)
 * ICY40 board with the example implementation
 * Text editor, preferably Notepad++ with EC16ASM syntax highlighting
 * Assembler EC16ASM.py
