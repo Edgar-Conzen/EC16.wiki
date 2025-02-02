@@ -31,7 +31,7 @@ EC16 CPU on ICE40UP5K @ 20 MHz
 >
 ```
 
-## Part 2 (Install assembler)
+## Part 2 (Install the assembler)
 
 * Download the [EC16ASM assembler)](https://raw.github.com/Edgar-Conzen/EC16/main/Download/ec16asm.py)
 * Create a folder like e.g. C:\ec16asm and copy ec16asm.py there
@@ -56,7 +56,7 @@ c:\ec16asm>
 The error message is fine at this point
 
 
-## Part 3 (Prepare text editor and create first ASM file)
+## Part 3 (Prepare the text editor and write your first program)
 
 * Get the [EC16ASM syntax highlighting file](https://raw.github.com/Edgar-Conzen/EC16/main/Download/EC16_ASM_Syntax_for_NotepadPP.xml)
 * Open Notepad++
@@ -98,6 +98,26 @@ Generated the following files :
 
 c:\ec16asm>
 ```
+
+## Part 5 (Send the program to the EC16 and run it) 
+
+* Switch to Tera Term and go to File -> Send file
+* Navigate to C:\ec16asm and open test1.ecm
+* The following will show up in the terminal windows
+
+```
+EC16 CPU on ICE40UP5K @ 20 MHz
+16kW RAM 8000-BFFF
+>8000=6100 2000 8300 8200 a000 8002
+>
+```
+* Now type **8000r** and **Enter** to run the program
+
+As long as you press the pushbuttons PB0 to PB3 the corresponding LED0 to LED3 will light up.
+
+When you are done testing press PB4 to end the program and return to the monitor.
+
+S U C C E S S
 
 
 
