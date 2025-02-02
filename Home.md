@@ -11,7 +11,7 @@
 * Python 3.x installed
 * Terminal program with delay-per-line feature, e.g. Tera Term (V4.108)
 
-## Part 1
+## Part 1 (Setup communication)
 Connect the ICY40 to your computer and take a look in the Device Manager. Two consecutive COM ports must appear.
 * Open Tera Term and go to Setup -> Serial Port
 * Port: the **second** COM Port
@@ -24,6 +24,84 @@ Connect the ICY40 to your computer and take a look in the Device Manager. Two co
 * Press 'New open'
 
 The leftmost pushbutton PB4 is used as processor reset. Push it and the ECMON monitor program will display its welcome message in the terminal window.
+
+```
+EC16 CPU on ICE40UP5K @ 20 MHz
+16kW RAM 8000-BFFF
+>
+```
+
+## Part 2 (Install assembler)
+
+* Download the [EC16ASM assembler)](https://raw.github.com/Edgar-Conzen/EC16/main/Download/ec16asm.py)
+* Create a folder like e.g. C:\ec16asm and copy ec16asm.py there
+* Open a Windows command prompt, check the python installation and the assembler
+```
+Microsoft Windows [Version 10.0.22631.4751]
+(c) Microsoft Corporation. Alle Rechte vorbehalten.
+
+C:\Users\User>python --version
+Python 3.11.4
+
+C:\Users\User>cd c:\ec16asm
+
+c:\ec16asm>python ec16asm.py
+
+EC16ASM  V1.0.0 040125 -  Assembler for the EC16 microprocessor
+
+Error in command line! Usage: ec16asm.py "mainfile.asm"
+
+c:\ec16asm>
+```
+The error message is fine at this point
+
+
+## Part 3 (Prepare text editor and create first ASM file)
+
+* Get the [EC16ASM syntax highlighting file](https://raw.github.com/Edgar-Conzen/EC16/main/Download/EC16_ASM_Syntax_for_NotepadPP.xml)
+* Open Notepad++
+* Go to Language -> User Defined Language -> Define your language...
+* Choose Import and select the downloaded file 'EC16_ASM_Syntax_for_NotepadPP.xml'
+* Save the current empty editor window as C:\ec16asm\test1.asm
+* Type the following lines
+
+```
+r0 equ 0x00
+
+org_e 0x8000
+
+        load r0 0x2000
+loop	movxi a r0
+        movxi r0 a
+        jmpd loop
+```
+* You should see the keywords highlighted
+* Now **save the file**
+
+## Part 4 (Assemble)
+
+* **DID YOU SAVE THE FILE ?**
+* Switch to the command prompt and call the assembler with the name of the program 
+```
+c:\ec16asm>python ec16asm.py test1.asm
+
+EC16ASM  V1.0.0 040125 -  Assembler for the EC16 microprocessor
+
+
+ S U C C E S S
+
+Assembly complete without errors
+Generated the following files :
+ -   test1.lst   (full listing)
+ -   test1.bin   (bin data for FPGA memory)
+ -   test1.ecm   (hex data for upload with ECMON via terminal)
+
+c:\ec16asm>
+```
+
+
+
+
 
 
 
