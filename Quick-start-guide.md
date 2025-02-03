@@ -33,7 +33,7 @@ EC16 CPU on ICE40UP5K @ 20 MHz
 ***
 **Part 2 (Install the assembler)**
 
-* Download the [EC16ASM assembler)](https://raw.github.com/Edgar-Conzen/EC16/main/Download/ec16asm.py)
+* Download the [EC16ASM assembler](https://raw.github.com/Edgar-Conzen/EC16/main/Download/ec16asm.py)
 * Create a folder like e.g. C:\ec16asm and copy ec16asm.py there
 * Open a Windows command prompt, check the python installation and the assembler
 ```
