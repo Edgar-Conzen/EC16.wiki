@@ -2,9 +2,9 @@
 
 The source file management of the EC16ASM is somewhat unusual but straightforward: only one file is passed as command line parameter (e.g. myprog.asm) while all other files must be referenced via include directives. 
 
-In a first step the EC16ASM scans and pulls together all source files and combines them into a single listing file (e.g. myprog.lst). Conflicts like infinite inclusion loops or label re-definitions are prevented by dismissing the already included files.
+In a first step the EC16ASM scans all source files and combines them into a single listing file (e.g. myprog.lst). Conflicts like infinite inclusion loops or label re-definitions are prevented by dismissing the already included files.
 
-All following error messages reference the line number of this listing file. So in order to investigate an error the listing file must be opened. However please keep in mind that the error can only be corrected in the original source file, not in the listing file!
+All subsequent error messages reference the line number of this listing file. So in order to investigate an error, the listing file must be opened. However please keep in mind that the error can only be corrected in the original source file, not in the listing file!
 
 ## Output files
 
@@ -30,6 +30,23 @@ The directives of the EC16ASM are 'org_e', 'org_i', 'equ', 'res_e', 'res_i' and 
 
 ### org_e
 The EC16ASM has a counter to keep track of the used EXTMEM while assembling the code. This counter is set to zero at startup and can be set forward but never back with an org_e directive.
+```
+;Example list file of a program that shall run in the user RAM at 0x8000
+                        r0 equ 0x00
+                     
+                        org_e 0x8000
+                        
+0x8000  0x6100  0x2000          load r0 0x2000
+0x8002  0x8300          loop	movxi a r0
+0x8003  0x8200                  movxi r0 a
+0x8004  0xA000  0x8002          jmpd loop
+		
+
+List of labels
+
+Line 1  r0 0 | 0x0000
+Line 6  loop 32770 | 0x8002
+```
 
 ### org_i
 Like org_e but for the INTMEM
