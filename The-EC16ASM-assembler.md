@@ -76,6 +76,10 @@ This directive reserves (but does not initialize) a certain amount of EXTMEM, i.
 ### res_i
 Analogous to res_e but for the INTMEM.
 
+### dw_e
+
+This directive is used to initialize an EXTMEM section. Use cases are string constants
+
 
 
 
