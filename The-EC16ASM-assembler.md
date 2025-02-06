@@ -1,3 +1,7 @@
+## Synopsis
+
+This is a short overview of the EC16ASMs operating principle and keywords. For in-depth explanations see the tutorial section.
+
 ## Input source files
 
 The source file management of the EC16ASM is somewhat unusual but straightforward: only one file is passed as command line parameter (e.g. myprog.asm) while all other files must be referenced via include directives. 
@@ -13,6 +17,10 @@ On successful assembly the EC16ASM emits three files
 * myprog.bin (Block-RAM initialization file for FPGA tool)
 * myprog.ecm (File in EC16MON format for upload via terminal program)
 
+## EXTMEM and INTMEM counters
+
+While assembling the code, the EC16ASM keeps track of the current EXTMEM and INTMEM addresses in two counters. Their values are among other things used to define labels and resolve the jump addresses.
+
 ## Syntax
 
 * The EC16ASM is case-insensitive. Nevertheless it is highly recommended to use only lower case letters.
@@ -22,11 +30,22 @@ On successful assembly the EC16ASM emits three files
 
 ## Labels
 
+The term 'label' in the context of the EC16ASM means the textual representation of an UINT16 constant.
 
+Example: 
+```
+r7  equ  7
+```
+This directive defines the label 'r7' to be equal to the constant value 7. Whenever 'r7' is used, the EC16ASM will replace it with the value 7. A label can also be created by stating it as the first element in a line of code. The value is then taken from the corresponding EXTMEM or INTMEM counter.
+
+Labels must not and cannot be redefined. 
 
 ## Assembler Directives
 
-The directives of the EC16ASM are 'org_e', 'org_i', 'equ', 'res_e', 'res_i' and 'dw_e'
+The directives of the EC16ASM are **equ**, **org_e**, **org_i**, **res_e**, **res_i** and **dw_e**
+
+### equ
+With this directive a label can be created and deliberately set to a specific 16-bit value.
 
 ### org_e
 The EC16ASM has a counter to keep track of the used EXTMEM while assembling the code. This counter is set to zero at startup and can be set forward but never back with an org_e directive.
@@ -49,13 +68,14 @@ Line 6  loop 32770 | 0x8002
 ```
 
 ### org_i
-Like org_e but for the INTMEM
-
-### equ
-With this directive a label can be created and set to a specific 16-bit value
+Analogous to org_e but for the EC16ASMs INTMEM counter. See the tutorial section for in-depth explanation.
 
 ### res_e
-This directive reserves a certain amount of EXTMEM for use as e.g buffer. It must be preceded by a label as reference to this buffer. The EXTMEM counter (see org_e) is advanced by the buffer size
+This directive reserves (but does not initialize) a certain amount of EXTMEM, i.e. it simply increases the EC16ASMs internal EXTMEM counter by the given value. It can be used e.g to reserve space for a buffer and it must always be preceded by a label.
+
+### res_i
+Analogous to res_e but for the INTMEM.
+
 
 
 
