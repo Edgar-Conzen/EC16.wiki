@@ -19,7 +19,7 @@ Connect the ICY40 to your computer and take a look in the Device Manager. Two co
 * Parity: none
 * Stop bits: 1 bit
 * Flow control: none
-* Transmit delay: 0 msec/char   **1** msce/line
+* Transmit delay: 0 msec/char   **1** msec/line
 * Press 'New open'
 
 The leftmost pushbutton PB4 is used as processor reset. Push it and the EC16MON monitor program will display its welcome message in the terminal window.
