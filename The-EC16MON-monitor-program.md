@@ -5,8 +5,8 @@ It can be used to investigate and edit the INTMEM and EXTMEM memory spaces and t
 **Basic rules**
 
 * All values must be entered in hex, no prefix (0x) but just two or four digits with lowercase letters
-* To read or write the INTMEM, the address must be two digits wide 
-* To read or write the EXTMEM, the address must be four digits wide
+  * To read or write the INTMEM, the address must be two digits wide 
+  * To read or write the EXTMEM, the address must be four digits wide
 * No superfluous spaces are allowed. See examples
 
 **Examples**
