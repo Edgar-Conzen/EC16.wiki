@@ -19,7 +19,7 @@ On successful assembly the EC16ASM emits three files
 
 ## EXTMEM and INTMEM counters
 
-While assembling the code, the EC16ASM keeps track of the current EXTMEM and INTMEM addresses in two counters. Their values are among other things used to define labels and resolve the jump addresses.
+While assembling the code, the EC16ASM keeps track of the current EXTMEM and INTMEM addresses in two counters. Their values are used among other things to define labels and resolve the jump addresses.
 
 ## Syntax
 
@@ -71,7 +71,7 @@ Line 6  loop 32770 | 0x8002
 Analogous to org_e but for the EC16ASMs INTMEM counter. See the tutorial section for in-depth explanation.
 
 ### res_e
-This directive reserves (but does not initialize) a certain amount of EXTMEM, i.e. it simply increases the EC16ASMs internal EXTMEM counter by the given value. It can be used e.g to reserve space for a buffer and it must always be preceded by a label.
+This directive reserves (but does not initialize) a certain amount of EXTMEM, i.e. it simply increases the EC16ASMs internal EXTMEM counter by the given value. It can be used e.g. to reserve space for a buffer and it must always be preceded by a label.
 
 ### res_i
 Analogous to res_e but for the INTMEM.
