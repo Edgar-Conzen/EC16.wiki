@@ -1,0 +1,1 @@
+To really understand a processor and its specific assembly language you should have at least a short look at the bare bones. 
