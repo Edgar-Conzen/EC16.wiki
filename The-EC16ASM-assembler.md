@@ -17,28 +17,36 @@ On successful assembly the EC16ASM emits three files
 * myprog.bin (Block-RAM initialization file for FPGA tool)
 * myprog.ecm (File in EC16MON format for upload via terminal program)
 
-## EXTMEM and INTMEM counters
-
-While assembling the code, the EC16ASM keeps track of the current EXTMEM and INTMEM addresses in two counters. Their values are used among other things to define labels and resolve the jump addresses.
-
 ## Syntax
 
 * The EC16ASM is case-insensitive. Nevertheless it is highly recommended to use only lower case letters.
 * Text following a semicolon is considered a comment and is ignored by EC16ASM
 * The only valid separators are spaces and tabs
 * Labels (see below) are made up of underscores, letters and numerals. The first character must not be a numeral.
+* Numbers must be in the range of 0..65535 and can be expressed as binary, octal, decimal and hexadecimal
+* Strings must be surrounded by "double quotes"
 
 ## Labels
 
 The term 'label' in the context of the EC16ASM means the textual representation of an UINT16 constant.
 
-Example: 
+Example 1: 
 ```
-r7  equ  7
+reg7  equ  7
 ```
-This directive defines the label 'r7' to be equal to the constant value 7. Whenever 'r7' is used, the EC16ASM will replace it with the value 7. A label can also be created by stating it as the first element in a line of code. The value is then taken from the corresponding EXTMEM or INTMEM counter.
+This directive defines the label 'reg7' to be equal to the constant value 7. Whenever 'reg7' is used, the EC16ASM will replace it with the value 7.
+
+Example 2:
+```
+loop  jmpd loop
+```
+The second way to define a label is stating it as the first element in a line of code. The value is then taken from the corresponding EXTMEM or INTMEM counter (see below).
 
 Labels must not and cannot be redefined. 
+
+## EXTMEM and INTMEM counters
+
+These are two ES16ASM-internal counters that keep track of the current EXTMEM and INTMEM addresses while assembling the code. Their values are also used to define labels and resolve the jump addresses. Some directives (aka pseudo opcodes) can be used to manipulate them.
 
 ## Assembler Directives
 
@@ -46,9 +54,13 @@ The directives of the EC16ASM are **equ**, **org_e**, **org_i**, **res_e**, **re
 
 ### equ
 With this directive a label can be created and deliberately set to a specific 16-bit value.
+Example: 
+```
+reg7  equ  7
+```
 
 ### org_e
-The EC16ASM has a counter to keep track of the used EXTMEM while assembling the code. This counter is set to zero at startup and can be set forward but never back with an org_e directive.
+The EC16ASMs EXTMEM counter keeps track of the used EXTMEM while assembling the code. It is set to zero at startup and can be set forward but never back with an org_e directive.
 ```
 ;Example list file of a program that shall run in the user RAM at 0x8000
                         r0 equ 0x00
@@ -71,14 +83,29 @@ Line 6  loop 32770 | 0x8002
 Analogous to org_e but for the EC16ASMs INTMEM counter. See the tutorial section for in-depth explanation.
 
 ### res_e
-This directive reserves (but does not initialize) a certain amount of EXTMEM, i.e. it simply increases the EC16ASMs internal EXTMEM counter by the given value. It can be used e.g. to reserve space for a buffer and it must always be preceded by a label.
+This directive reserves (but does not initialize) a certain amount of EXTMEM, i.e. it simply increases the EC16ASMs internal EXTMEM counter by the given value. It can be used e.g. to reserve space for a buffer and is usually preceded by a label for reference.
+Example: 
+```
+keyb_buf  res_e 10   ; buffer for up to 10 keystrokes
+```
 
 ### res_i
 Analogous to res_e but for the INTMEM.
 
 ### dw_e
 
-This directive is used to initialize an EXTMEM section. Use cases are string constants
+This directive initializes an EXTMEM section with arbitrary values and reserves the section by advancing the EXTMEM counter. Use cases are string constants and data tables. Usually it is preceded by a label for reference.
+Example:
+```
+Source
+org_e 0x8000
+msg_hello    dw_e "Hello!" 0
+some_numbers dw_e 0b1101 0o11 0x2000 1234                        
+
+Listing
+0x8000  0x0048  0x0065  0x006C  0x006C  0x006F  0x0021  0x0000 | msg_hello  dw_e "Hello!" 0
+0x8007  0x000D  0x0009  0x2000  0x04D2 | some_numbers dw_e 0b1101 0o11 0x2000 1234
+```
 
 
 
