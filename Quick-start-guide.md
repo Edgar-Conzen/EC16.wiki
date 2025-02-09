@@ -1,5 +1,3 @@
-![Memory model of an EC16-on-ICY40 example implementation](https://github.com/user-attachments/assets/f4276f1d-a2bc-4354-8bd7-54f29bb3af54)
-
 **What you need to get started (on a Windows system)**
 
 * ICY40 board with the example implementation
