@@ -1,5 +1,7 @@
 If you want to program a processor in assembler, it is inevitable to understand its architecture. So let's take a quick look at the bare bones of the EC16.
 
+***
+
 ## Design goals for the EC16
 
 Many of the EC16s characteristics are the result of five design goals, so I list them here:
