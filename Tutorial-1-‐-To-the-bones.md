@@ -54,13 +54,17 @@ Now for the opcodes. All three instructions are MOV A INTMEM so the upper 8 bit 
 
 ## Hands on
 
-Btw: You can experiment yourself even without an ICY40 board. Just follow [these instructions](https://github.com/Edgar-Conzen/EC16/wiki/Quick-start-guide) and skip Part 1 and 5. I recommend a base folder containing the EC16ASM.py and several subfolders, one for each example. Like so:
+Btw: You can experiment yourself even without an ICY40 board. Just follow [these instructions](https://github.com/Edgar-Conzen/EC16/wiki/Quick-start-guide) and skip Part 1 and 5. 
+
+I recommend a base folder containing the EC16ASM.py and several subfolders, one for each example. Like so:
 ```
 C:\ec16_tutor
    |- ec16asm.py
    |- <dir> tutor1_1
    |        |- tutor1_1.asm
    |- <dir> tutor1_2
+   |        |- tutor1_2.asm
+   |- <dir> tutor2_1
 ```
 Create the tutor1_1.asm file and save it. Open a CMD window, navigate to the example folder and assemble the file
 ```
@@ -79,7 +83,7 @@ Generated the following files :
  -   tutor1_1.bin   (bin data for FPGA memory)
  -   tutor1_1.ecm   (hex data for upload with ECMON via terminal)
 ```
-Invoking the assembler from within the tutor1_1 folder assures that the output files are also placed here.
+Invoking the assembler from within the tutorx_y folder assures that the output files are also placed here.
 
 ## EQU - A remedy for confusion
 
@@ -97,9 +101,9 @@ reg0 equ 0   ; for clarity define a label 'reg0' and equate it to 0
 
 mov a reg0   ; place a copy of the content of INTMEM cell 0 in the accu
 ```
-This looks pretty clear imho. The label reg0 implies that we use a register, not a constant. Labels are pairs of strings and constant values in the range from 0..65535. The EC16ASM builds a list of the labels and replaces the strings with their corresponding value in the last phase of the assembling.
+This looks pretty clear imho. The label reg0 implies that we use a register, not a constant. Labels are pairs of strings and constant values in the range from 0..65535. The EC16ASM builds a list of the labels and replaces the strings with their corresponding value in the last phase of the assembly.
 
-You can choose any label name you like except for reserved words (mnemonics like 'mov' and directives like 'equ'). The important thing is that it reflects the function (like being a register).
+You can choose any label name you like except for reserved words (mnemonics like 'mov' and directives like 'equ'). The important thing is that it reflects the function (like being a register, start of a buffer or some other special function).
   
 
    
