@@ -1,10 +1,9 @@
-If you want to program a processor in assembler, it is inevitable to understand its architecture. So let's take a quick look at the bare bones of the EC16.
-
 ***
-
+If you want to program a processor in assembler, it is inevitable to know its architecture. So let's take a quick look at the bare bones of the EC16.
+***
 ## Design goals for the EC16
 
-Many of the EC16s characteristics are the result of five design goals, so I list them here:
+The EC16s architecture is mainly the result of these five design goals:
 
 * Simple but not oversimplified architecture
 * Small footprint
@@ -12,7 +11,7 @@ Many of the EC16s characteristics are the result of five design goals, so I list
 * Must: 16 bit data width (Fast, native 16 bit arithmetic is crucial but also sufficient in many cases)
 * Adequate: 16 bit address width (64k written in assembler is a lot)
 
-Two additional benefits arise on their own from equally sized data- and address busses:
+Two additional benefits arise on their own from choosing equally sized data- and address busses:
 * Simple use of address pointers from the programmers perspective
 * Straightforward CPU design
 
@@ -26,7 +25,7 @@ But what are the benefits of having this small piece of extra RAM? The potential
 
 **Simple Design**
 
-Unaware of the decades-long established concept of load–store architectures I decided to limit the addressing modes of all instructions to register-register resp. register-ACCU (yes, I like to re-invent the wheel from time to time ;-) ). All computation happens inside the EC16 between registers which reduces the complexity of the CPU logic by a lot! There are only two instructions to move data between the CPU and EXTMEM. As illustrated in the picture, they use the INTMEM registers as address pointers and the data is exclusively exchanged between the ACCU and the EXTMEM.
+Unaware of the decades-long established concept of load–store architectures, I decided to limit the addressing modes of all instructions to register-register resp. register-ACCU (yes, I like to re-invent the wheel from time to time ;-) ). All computations happen inside the EC16 between registers which reduces the complexity of the CPU logic by a lot! There are only two instructions to move data between the CPU and EXTMEM. As illustrated in the picture, they use the INTMEM registers as address pointers and the data is exclusively exchanged between the ACCU and the EXTMEM.
 
 **Dense code and fast execution**
 
@@ -95,7 +94,7 @@ mov a 0		; place a copy of the content of INTMEM cell 0 in the accu
 ```
 If it wasn't for the detailed comment you would rather assume that the **value 0** was going into the ACCU instead of the **value in INTMEM 0**. Such ambiguities are not completely avoidable. They are the result of describing an unequivocal opcode like 0x5000 in human readable form (assembly language). Different assemblers offer different solutions to tackle that by e.g. varying the mnemonic or by putting hashes before numbers. The EC16 indeed uses a different mnemonic for loading immediate constants into registers (load, as you might guess).
 
-But how can we further clarify that the 0 in 'mov a 0' is an INTMEM address? By the use of labels. 
+But how can we further clarify to the reader that the 0 in 'mov a 0' is an INTMEM address and not an immediate constant? By the use of labels. 
 
 Program tutor1_2.asm
 ```
