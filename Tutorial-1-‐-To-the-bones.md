@@ -92,7 +92,7 @@ Hand on heart, you were a bit confused when you saw this code, right?
 ```
 mov a 0		; place a copy of the content of INTMEM cell 0 in the accu
 ```
-If it wasn't for the detailed comment you would rather assume that the **value 0** was going into the ACCU instead of the **value in INTMEM 0**. Such ambiguities are not completely avoidable. They are the result of describing an unequivocal opcode like 0x5000 in human readable form (assembly language). Different assemblers offer different solutions to tackle that by e.g. varying the mnemonic or by putting hashes before immediate constants. The EC16 indeed uses a different mnemonic for loading immediate constants into registers (load, as you might guess).
+If it wasn't for the detailed comment you would rather assume that the **value 0** was going into the ACCU instead of the **value in INTMEM 0**. Well, the EC16 doesn't assume code, it can only understand unequivocal opcodes like 0x5000, the high byte specifying what to do and the low byte being just a number, the address of the operand in this case. You on the other hand are surely not motivated to write your program as a bunch of hexadecimal numbers. The compromise is assembler code and ambiguities as the one above are tackled differently by different assemblers by e.g. varying the mnemonic or by putting hashes before immediate constants. The EC16 indeed uses a different mnemonic for loading immediate constants into registers (load, as you might guess).
 
 But how can we further clarify to the reader that the 0 in 'mov a 0' is an INTMEM address and not an immediate constant? By the use of labels. 
 
