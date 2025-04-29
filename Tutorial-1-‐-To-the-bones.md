@@ -29,7 +29,7 @@ The components in blue are those you interact with when you write assembler prog
 
 All control inputs of all components are driven by the so called microcode sequencer. 
 
-<img title="" src="file:///C:/GoogleDrive/EC16_SOC/_Doc/EC16_Wiki/Pics/EC16_Data_flow_schematic2.jpg" alt="Data flow model" data-align="inline">
+<img title="" src="https://raw.github.com/Edgar-Conzen/EC16/main/Doc/EC16_Data_flow_schematic2.jpg" alt="Data flow model" data-align="inline">
 
 # Two Bones: the two memory spaces
 
@@ -53,7 +53,7 @@ There are two further benefits from using the 256 word INTMEM in combination wit
 
 # OPCODES - assembled bones
 
-<img title="" src="file:///C:/GoogleDrive/EC16_SOC/_Doc/EC16_Wiki/Pics/Barebones2.jpg" alt="EC16 Opcode" data-align="center">
+<img title="" src="https://raw.github.com/Edgar-Conzen/EC16/main/Doc/Barebones2.jpg" alt="EC16 Opcode" data-align="center">
 
 Let's take a look at the instruction encoding with a program snippet that consists of three MOV A INTMEM instructions. Notice that the order is Command, Destination, Source, i.e. the content of the specified INTMEM cell is copied into the ACCU (a special register we will talk about soon). 
 
@@ -164,7 +164,7 @@ The operation is selected via a 4 bit value at input **Fn** (**F**unctio**n**). 
 
 The other input and outputs of the ALU are discussed below.
 
-<img title="" src="file:///C:/GoogleDrive/EC16_SOC/_Doc/EC16_Wiki/Pics/ALU1.jpg" alt="ALU" data-align="center">
+<img title="" src="https://raw.github.com/Edgar-Conzen/EC16/main/Doc/ALU1.jpg" alt="ALU" data-align="center">
 
 Now imagine you want to add two values, one being in INTMEM 0, the other in INTMEM 1. 
 
@@ -187,17 +187,17 @@ mov reg0 a
 
 **Step 1:** Move the first operand from INTMEM 0 into the ACCU  (`mov a reg0`)
 
-<img title="" src="file:///C:/GoogleDrive/EC16_SOC/_Doc/EC16_Wiki/Pics/MOV_A_INTMEM.jpg" alt="MOV_A_INTMEM" data-align="center">
+<img title="" src="https://raw.github.com/Edgar-Conzen/EC16/main/Doc/MOV_A_INTMEM.jpg" alt="MOV_A_INTMEM" data-align="center">
 
  **Step 2:**  Add the second operand INTMEM 1  (`add a reg1`) 
 
-<img title="" src="file:///C:/GoogleDrive/EC16_SOC/_Doc/EC16_Wiki/Pics/ALU2.jpg" alt="ALU2" data-align="center">
+<img title="" src="https://raw.github.com/Edgar-Conzen/EC16/main/Doc/ALU2.jpg" alt="ALU2" data-align="center">
 
 As you can see in the picture above, the ACCU does not only provide one of the operands but also serves as the temporary destination of the result. Temporary since the ACCU is used in many other operations and cannot serve as a permanent storage. To free it up, you must move its content somewhere else, e.g. with
 
 **Step 3:**  Save the result  `mov reg0 a`
 
-<img title="" src="file:///C:/GoogleDrive/EC16_SOC/_Doc/EC16_Wiki/Pics/MOV_INTMEM_A.jpg" alt="MOV_INTMEM_A" data-align="center">
+<img title="" src="https://raw.github.com/Edgar-Conzen/EC16/main/Doc/MOV_INTMEM_A.jpg" alt="MOV_INTMEM_A" data-align="center">
 
 One important point: since subtraction is not commutative, the ALU calculates A-B thus ACCU <= ACCU - INTMEM.
 
@@ -205,7 +205,7 @@ One important point: since subtraction is not commutative, the ALU calculates A-
 
 Let's take a closer look at the remaining input and outputs of the ALU. 
 
-<img title="" src="file:///C:/GoogleDrive/EC16_SOC/_Doc/EC16_Wiki/Pics/Flags.jpg" alt="Flags1.jpg" data-align="center">
+<img title="" src="https://raw.github.com/Edgar-Conzen/EC16/main/Doc/Flags.jpg" alt="Flags1.jpg" data-align="center">
 
 Each ALU operation does not only produce a result that is stored back into the ACCU, but also additional status information that is stored in the lower four bits of the so called flag register, or Flags for short.
 
@@ -339,7 +339,7 @@ The Carry flag does not only signal the status of the last ALU operation like NE
 
 The other operations are ROL A, ROR A, SHL A and SHR A.
 
-<img title="" src="file:///C:/GoogleDrive/EC16_SOC/_Doc/EC16_Wiki/Pics/Rotate_and_Shift.jpg" alt="Rotate_and_Shift" data-align="center">
+<img title="" src="https://raw.github.com/Edgar-Conzen/EC16/main/Doc/Rotate_and_Shift.jpg" alt="Rotate_and_Shift" data-align="center">
 
 There are many use cases for these instructions like multiply by 2 (SHL A), divide by 2 (SHR A), testing bits by shifting them into the CARRY and then branching accordingly. With the help of two additional instructions, SET C and CLR C, you can do serial to parallel conversion etc.
 
@@ -383,7 +383,7 @@ MOV A STATUS
 
 This instruction transfers the following data mix to the ACCU
 
-![MOV_A_STATUS](C:\GoogleDrive\EC16_SOC\_Doc\EC16_Wiki\Pics\MOV_A_STATUS.jpg)
+![MOV_A_STATUS](https://raw.github.com/Edgar-Conzen/EC16/main/Doc/MOV_A_STATUS.jpg)
 
 The lower five bits contain a copy of the flags. That's what we are looking for. Additionally there are d5..d7 which are always zero and the uppermost 8 bit contain a copy of the so called stackpointer SP which is (almost) the last of the EC16s bones.
 
@@ -441,6 +441,6 @@ The PCs current value can be stored in INTMEM as return address for CALLx instru
 
 As you can see, the PCs output is multiplexed with INTMEMs output. This is for the indirect addressing, where INTMEM delivers the target address.
 
-![DataFlowSchematic](C:\GoogleDrive\EC16_SOC\_Doc\EC16_Wiki\Pics\EC16_Data_flow_schematic2.jpg)
+![DataFlowSchematic](https://raw.github.com/Edgar-Conzen/EC16/main/Doc/EC16_Data_flow_schematic2.jpg)
 
 Well, this was quite a mouthful, wasn't it? But don't worry, you will get familiar with the details fast and learn programming the EC16 in assembler by doing.
