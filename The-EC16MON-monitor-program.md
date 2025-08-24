@@ -26,14 +26,14 @@ It can be used to investigate and edit the INTMEM and EXTMEM memory spaces and t
 000A: 0000 0000
 >
 ```
-* Write up to 8 words to external memory beginning at address 8000 (no output, no verify of written value)
+* Write up to 8 words to external memory beginning at address 4000 (no output, no verify of written value)
 ```
->8000=1234 5678 9abc<CR><LF>
+>4000=1234 5678 9abc<CR><LF>
 >
 ```
-* Start execution at external address 8000 by adding 'r'
+* Start execution at external address 4000 by adding 'r'
 ```
->8000r<CR><LF>
+>4000r<CR><LF>
 ```
 * Read internal memory address 0
 ```
