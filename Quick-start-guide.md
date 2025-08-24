@@ -24,7 +24,9 @@ The leftmost pushbutton PB4 is used as processor reset. Push it and the EC16MON 
 
 ```
 EC16 CPU on ICE40UP5K @ 20 MHz
-16kW RAM 8000-BFFF
+16kW RAM 4000-7FFF
+'?<ENTER>' for help
+
 >
 ```
 
@@ -45,7 +47,7 @@ C:\Users\User>cd c:\ec16asm
 
 c:\ec16asm>python ec16asm.py
 
-EC16ASM  V1.0.0 040125 -  Assembler for the EC16 microprocessor
+EC16ASM  V1.0.1 08-Feb-2025 -  Assembler for the EC16 microprocessor
 
 Error in command line! Usage: ec16asm.py "mainfile.asm"
 
@@ -66,7 +68,7 @@ The error message is fine at this point
 ```
 r0 equ 0x00
 
-org_e 0x8000
+org_e 0x4000
 
         load r0 0x2000
 loop	movxi a r0
@@ -84,7 +86,7 @@ loop	movxi a r0
 ```
 c:\ec16asm>python ec16asm.py test1.asm
 
-EC16ASM  V1.0.0 040125 -  Assembler for the EC16 microprocessor
+EC16ASM  V1.0.1 08-Feb-2025 -  Assembler for the EC16 microprocessor
 
 
  S U C C E S S
@@ -106,12 +108,10 @@ c:\ec16asm>
 * The following will show up in the terminal windows
 
 ```
-EC16 CPU on ICE40UP5K @ 20 MHz
-16kW RAM 8000-BFFF
->8000=6100 2000 8300 8200 a000 8002
+>4000=6100 2000 8300 8200 a000 4002
 >
 ```
-* Now type **8000r** and **Enter** to run the program
+* Now type **4000r** and **Enter** to run the program
 
 As long as you press the pushbuttons PB0 to PB3 the corresponding LED0 to LED3 will light up.
 
