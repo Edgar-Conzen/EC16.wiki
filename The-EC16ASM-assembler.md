@@ -43,6 +43,7 @@ loop  jmpd loop
 The second way to define a label is stating it as the first element in a line of code. The value is then taken from the corresponding EXTMEM or INTMEM counter (see below).
 
 Labels must not and cannot be redefined. 
+They must not be the only element in a line but must be followed by an opcode or a directive
 
 ## EXTMEM and INTMEM counters
 
