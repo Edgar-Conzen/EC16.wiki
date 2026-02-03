@@ -108,6 +108,24 @@ Listing
 0x8007  0x000D  0x0009  0x2000  0x04D2 | some_numbers dw_e 0b1101 0o11 0x2000 1234
 ```
 
+### Hint
+There are no memory qualifiers like INTMEM or EXTMEM because all instructions are unequivocal regarding the memory space of their arguments.
+You simply state:
+
+```
+mov a 0x20  or
+mov a 0x0020 or
+
+reg7 equ 7
+mov a reg7
+
+Wrong :
+mov a 0x1000
+since the INTMEM address range is only 0..255
+```
+
+The MOV A instruction only refers to the INTMEM space. There is no MOV A EXTMEM. This applies to all instructions. 
+
 
 
 
