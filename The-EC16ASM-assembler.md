@@ -110,7 +110,7 @@ Listing
 
 ### Hint
 There are no memory qualifiers like INTMEM or EXTMEM because all instructions are unequivocal regarding the memory space of their arguments.
-You simply state:
+Example: MOV A. You simply state
 
 ```
 mov a 0x20  or
@@ -124,7 +124,7 @@ mov a 0x1000
 since the INTMEM address range is only 0..255
 ```
 
-The MOV A instruction only refers to the INTMEM space. There is no MOV A EXTMEM. This applies to all instructions. 
+It is clear that the MOV A instruction refers to the INTMEM space since there is no corresponding MOV A EXTMEM instruction. This applies to all instructions. 
 
 
 
