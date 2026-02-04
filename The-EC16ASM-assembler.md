@@ -21,8 +21,10 @@ On successful assembly the EC16ASM emits three files
 
 * The EC16ASM is case-insensitive. Nevertheless it is highly recommended to use only lower case letters.
 * Text following a semicolon is considered a comment and is ignored by EC16ASM
-* The only valid separators are spaces and tabs
-* Labels (see below) are made up of underscores, letters and numerals. The first character must not be a numeral.
+* Labels are made up of underscores, letters and numerals. The first character must not be a numeral.
+* The EC16 assembler syntax is geared towards avoiding all unnecessary overhead
+  * The only valid separators are spaces and tabs. DO NOT use colons or commas
+  * Labels MUST NOT be the only element in a line but must be followed by an instruction or an assembler directive
 * Numbers must be in the range of 0..65535 and can be expressed as binary, octal, decimal and hexadecimal
 * Strings must be surrounded by "double quotes"
 
@@ -113,18 +115,20 @@ There are no memory qualifiers like INTMEM or EXTMEM because all instructions ar
 Example: MOV A. You simply state
 
 ```
-mov a 0x20  or
-mov a 0x0020 or
+mov a 0x20     ;correct
+mov a 0x0020   ;also correct
+mov a 0x1000   ;WRONG since the INTMEM address range is only 0..255
 
-reg7 equ 7
-mov a reg7
+reg7 equ 7     ;use a label as address
+mov a reg7     ;correct since reg7 = 7
 
-Wrong :
-mov a 0x1000
-since the INTMEM address range is only 0..255
+Also wrong : 
+mov a INTMEM 0x20
+since there are no such qualifiers
 ```
 
-It is clear that the MOV A instruction refers to the INTMEM space since there is no corresponding MOV A EXTMEM instruction. This applies to all instructions. 
+It is clear that the MOV A instruction refers to the INTMEM space since there is no corresponding MOV A EXTMEM instruction. 
+All opcodes are carefully selected to avoid such ambiguities.
 
 
 
